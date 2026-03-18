@@ -1,0 +1,126 @@
+﻿<Page x:Class="ComputerCompany.Pages.EmployeesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ComputerCompany.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="600"
+      Title="Управление сотрудниками"
+      Background="LightGreen"
+      Loaded="Page_Loaded" Width="835">
+
+    <Page.Resources>
+        <Style x:Key="AuthButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="LightGreen" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Управление сотрудниками" 
+                   FontSize="28" FontWeight="Bold" 
+                   Foreground="White"
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Поиск:" 
+                           VerticalAlignment="Center" Margin="0,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <TextBox x:Name="txtSearch" Grid.Column="1" 
+                         Height="35" Padding="5" 
+                         TextChanged="txtSearch_TextChanged"/>
+
+                <TextBlock Grid.Column="2" Text="Должность:" 
+                           VerticalAlignment="Center" Margin="10,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <ComboBox x:Name="cmbPosition" Grid.Column="3" 
+                          Height="35" Padding="5"
+                          SelectionChanged="cmbPosition_SelectionChanged"/>
+
+                <Button Grid.Column="4" 
+                        Content="Сбросить"
+                        Width="80" Height="35"
+                        Margin="10,0,0,0"
+                        Background="#FF4444" Foreground="White"
+                        BorderThickness="0"
+                        Click="btnResetFilters_Click"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+            <Button x:Name="btnAddEmployee" 
+                    Content="Добавить сотрудника"
+                    Width="166" Height="35"
+                    Background="#4CAF50" Foreground="White"
+                    BorderThickness="0"
+                    Click="btnAddEmployee_Click"/>
+        </StackPanel>
+
+        <ListView x:Name="lvEmployees" Grid.Row="3" 
+                  MouseDoubleClick="lvEmployees_MouseDoubleClick"
+                  Background="Transparent"
+                  BorderThickness="0">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="10" 
+                            Margin="5" Padding="10"
+                            BorderThickness="1" BorderBrush="LightGray">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Width="50" Height="50" 
+                                    Background="Transparent"
+                                    BorderBrush="Gray" BorderThickness="1"
+                                    Margin="0,0,15,0">
+                                <Image Source="/images/photo.jpg" 
+                                       Width="50" Height="50"
+                                       Stretch="UniformToFill"
+                                       Margin="0"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding FullName}" 
+                                           FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Position}" 
+                                           Foreground="#666"/>
+                                <TextBlock Text="{Binding Phone}" 
+                                           Foreground="#666" FontSize="11"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" 
+                                       Text="{Binding IsActiveStatus}"
+                                       Foreground="{Binding IsActiveColor}"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

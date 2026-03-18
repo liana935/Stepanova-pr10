@@ -1,0 +1,109 @@
+﻿<Page x:Class="ComputerCompany.Pages.AuthoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ComputerCompany.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Авторизация"
+      Background="LightGreen"
+      Loaded="Page_Loaded"
+      Unloaded="Page_Unloaded">
+
+    <Grid Background="LightGreen">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="1" 
+                    Grid.Column="1"
+                    MinWidth="300"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="Логин" Foreground="White" Margin="5"/>
+            <TextBox x:Name="txtLogin" Margin="5" Padding="5">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="10" 
+                                Background="White" 
+                                BorderThickness="1" 
+                                BorderBrush="Gray">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="5,2"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+
+            <TextBlock Text="Пароль" Foreground="White" Margin="5"/>
+            <PasswordBox x:Name="txtPassword" Margin="5" Padding="5">
+                <PasswordBox.Template>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border CornerRadius="10" 
+                                Background="White" 
+                                BorderThickness="1" 
+                                BorderBrush="Gray">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="5,2"/>
+                        </Border>
+                    </ControlTemplate>
+                </PasswordBox.Template>
+            </PasswordBox>
+
+            <TextBlock x:Name="tblCaptcha" 
+                       Text="Капча" 
+                       Foreground="White" 
+                       Margin="5"
+                       Visibility="Collapsed"/>
+
+            <StackPanel Orientation="Horizontal" 
+                        Visibility="Collapsed" 
+                        x:Name="spCaptcha"
+                        Margin="5">
+                <TextBox x:Name="txtCaptcha" 
+                         Width="200" 
+                         Margin="0,0,5,0"
+                         Padding="5"
+                         IsEnabled="True"/>
+                <Button x:Name="btnRefreshCaptcha"
+                        Width="40" 
+                        Click="btnRefreshCaptcha_Click"
+                        IsEnabled="True"/>
+            </StackPanel>
+
+            <TextBlock x:Name="tbTimer" 
+                       Foreground="Red" 
+                       FontSize="16"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="5"
+                       Visibility="Collapsed"/>
+
+            <TextBlock x:Name="tbAttemptsCounter" 
+                       Foreground="Gray"
+                       HorizontalAlignment="Center"
+                       Margin="5"
+                       Text="Осталось попыток: 3"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                <Button Margin="9,0,5,0"
+                        x:Name="btnEnter"
+                        Click="btnEnter_Click"
+                        BorderThickness="0"
+                        Background="Transparent">
+                    <Border CornerRadius="10" Background="Black" Padding="30,3" Width="115">
+                        <TextBlock Text="Войти" Foreground="White"/>
+                    </Border>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

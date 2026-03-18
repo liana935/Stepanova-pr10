@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c6321cd4f37140a4b689ab8231c6af61" Name="Diagram1">
+        <EntityTypeShape EntityType="pz5Model.clients" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.employees" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.onsite_diagnostics" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.order_structure" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.products" Width="1.5" PointX="3" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.repair_orders" Width="1.5" PointX="6" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.sales_orders" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.status" Width="1.5" PointX="0.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.suppliers" Width="1.5" PointX="0.75" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz5Model.users" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <AssociationConnector Association="pz5Model.FK__onsite_di__id_cl__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__repair_or__id_cl__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__sales_ord__id_cl__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__users__id_client__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__onsite_di__id_em__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__repair_or__id_em__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__sales_ord__id_em__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__users__id_employ__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__onsite_di__id_st__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__order_str__id_or__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__order_str__id_pr__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__products__suppli__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__repair_or__id_pr__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__repair_or__id_st__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="pz5Model.FK__sales_ord__id_st__4CA06362" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

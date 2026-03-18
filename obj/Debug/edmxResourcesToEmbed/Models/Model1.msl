@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище pz5ModelContainer" CdmEntityContainer="pz5Entities1">
+    <EntitySetMapping Name="clients">
+      <EntityTypeMapping TypeName="pz5Model.clients">
+        <MappingFragment StoreEntitySet="clients">
+          <ScalarProperty Name="id_clients" ColumnName="id_clients" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="login" ColumnName="login" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="employees">
+      <EntityTypeMapping TypeName="pz5Model.employees">
+        <MappingFragment StoreEntitySet="employees">
+          <ScalarProperty Name="id_employees" ColumnName="id_employees" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="login" ColumnName="login" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="position" ColumnName="position" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="onsite_diagnostics">
+      <EntityTypeMapping TypeName="pz5Model.onsite_diagnostics">
+        <MappingFragment StoreEntitySet="onsite_diagnostics">
+          <ScalarProperty Name="id_diagnostics" ColumnName="id_diagnostics" />
+          <ScalarProperty Name="request_date" ColumnName="request_date" />
+          <ScalarProperty Name="id_clients" ColumnName="id_clients" />
+          <ScalarProperty Name="id_employees" ColumnName="id_employees" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="problem_description" ColumnName="problem_description" />
+          <ScalarProperty Name="id_status" ColumnName="id_status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="order_structure">
+      <EntityTypeMapping TypeName="pz5Model.order_structure">
+        <MappingFragment StoreEntitySet="order_structure">
+          <ScalarProperty Name="id_structure" ColumnName="id_structure" />
+          <ScalarProperty Name="id_orders" ColumnName="id_orders" />
+          <ScalarProperty Name="id_products" ColumnName="id_products" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="price" ColumnName="price" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="products">
+      <EntityTypeMapping TypeName="pz5Model.products">
+        <MappingFragment StoreEntitySet="products">
+          <ScalarProperty Name="id_products" ColumnName="id_products" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="category" ColumnName="category" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="price" ColumnName="price" />
+          <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="repair_orders">
+      <EntityTypeMapping TypeName="pz5Model.repair_orders">
+        <MappingFragment StoreEntitySet="repair_orders">
+          <ScalarProperty Name="id_repair" ColumnName="id_repair" />
+          <ScalarProperty Name="receipt_date" ColumnName="receipt_date" />
+          <ScalarProperty Name="id_clients" ColumnName="id_clients" />
+          <ScalarProperty Name="id_employees" ColumnName="id_employees" />
+          <ScalarProperty Name="id_products" ColumnName="id_products" />
+          <ScalarProperty Name="defect_description" ColumnName="defect_description" />
+          <ScalarProperty Name="id_status" ColumnName="id_status" />
+          <ScalarProperty Name="price" ColumnName="price" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sales_orders">
+      <EntityTypeMapping TypeName="pz5Model.sales_orders">
+        <MappingFragment StoreEntitySet="sales_orders">
+          <ScalarProperty Name="id_orders" ColumnName="id_orders" />
+          <ScalarProperty Name="order_date" ColumnName="order_date" />
+          <ScalarProperty Name="id_clients" ColumnName="id_clients" />
+          <ScalarProperty Name="id_employees" ColumnName="id_employees" />
+          <ScalarProperty Name="id_status" ColumnName="id_status" />
+          <ScalarProperty Name="delivery" ColumnName="delivery" />
+          <ScalarProperty Name="delivery_address" ColumnName="delivery_address" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="status">
+      <EntityTypeMapping TypeName="pz5Model.status">
+        <MappingFragment StoreEntitySet="status">
+          <ScalarProperty Name="status_id" ColumnName="status_id" />
+          <ScalarProperty Name="name" ColumnName="name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="suppliers">
+      <EntityTypeMapping TypeName="pz5Model.suppliers">
+        <MappingFragment StoreEntitySet="suppliers">
+          <ScalarProperty Name="id_suppliers" ColumnName="id_suppliers" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="contact_phone" ColumnName="contact_phone" />
+          <ScalarProperty Name="contact_email" ColumnName="contact_email" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="users">
+      <EntityTypeMapping TypeName="pz5Model.users">
+        <MappingFragment StoreEntitySet="users">
+          <ScalarProperty Name="id_users" ColumnName="id_users" />
+          <ScalarProperty Name="login" ColumnName="login" />
+          <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+          <ScalarProperty Name="role" ColumnName="role" />
+          <ScalarProperty Name="id_clients" ColumnName="id_clients" />
+          <ScalarProperty Name="id_employees" ColumnName="id_employees" />
+          <ScalarProperty Name="created_date" ColumnName="created_date" />
+          <ScalarProperty Name="last_login_date" ColumnName="last_login_date" />
+          <ScalarProperty Name="is_active" ColumnName="is_active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

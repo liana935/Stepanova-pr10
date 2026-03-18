@@ -1,0 +1,400 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="pz5Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="clients">
+    <Key>
+      <PropertyRef Name="id_clients" />
+    </Key>
+    <Property Name="id_clients" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="address" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="registration_date" Type="DateTime" Nullable="false" Precision="0" />
+    <NavigationProperty Name="onsite_diagnostics" Relationship="Self.FK__onsite_di__id_cl__59FA5E80" FromRole="clients" ToRole="onsite_diagnostics" />
+    <NavigationProperty Name="repair_orders" Relationship="Self.FK__repair_or__id_cl__5441852A" FromRole="clients" ToRole="repair_orders" />
+    <NavigationProperty Name="sales_orders" Relationship="Self.FK__sales_ord__id_cl__4AB81AF0" FromRole="clients" ToRole="sales_orders" />
+    <NavigationProperty Name="users" Relationship="Self.FK__users__id_client__60A75C0F" FromRole="clients" ToRole="users" />
+  </EntityType>
+  <EntityType Name="employees">
+    <Key>
+      <PropertyRef Name="id_employees" />
+    </Key>
+    <Property Name="id_employees" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="position" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="onsite_diagnostics" Relationship="Self.FK__onsite_di__id_em__5AEE82B9" FromRole="employees" ToRole="onsite_diagnostics" />
+    <NavigationProperty Name="repair_orders" Relationship="Self.FK__repair_or__id_em__5535A963" FromRole="employees" ToRole="repair_orders" />
+    <NavigationProperty Name="sales_orders" Relationship="Self.FK__sales_ord__id_em__4BAC3F29" FromRole="employees" ToRole="sales_orders" />
+    <NavigationProperty Name="users" Relationship="Self.FK__users__id_employ__619B8048" FromRole="employees" ToRole="users" />
+  </EntityType>
+  <EntityType Name="onsite_diagnostics">
+    <Key>
+      <PropertyRef Name="id_diagnostics" />
+    </Key>
+    <Property Name="id_diagnostics" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="request_date" Type="DateTime" Precision="0" />
+    <Property Name="id_clients" Type="Int32" />
+    <Property Name="id_employees" Type="Int32" />
+    <Property Name="date" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="address" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="problem_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="id_status" Type="Int32" />
+    <NavigationProperty Name="clients" Relationship="Self.FK__onsite_di__id_cl__59FA5E80" FromRole="onsite_diagnostics" ToRole="clients" />
+    <NavigationProperty Name="employees" Relationship="Self.FK__onsite_di__id_em__5AEE82B9" FromRole="onsite_diagnostics" ToRole="employees" />
+    <NavigationProperty Name="status" Relationship="Self.FK__onsite_di__id_st__5BE2A6F2" FromRole="onsite_diagnostics" ToRole="status" />
+  </EntityType>
+  <EntityType Name="order_structure">
+    <Key>
+      <PropertyRef Name="id_structure" />
+    </Key>
+    <Property Name="id_structure" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_orders" Type="Int32" />
+    <Property Name="id_products" Type="Int32" />
+    <Property Name="quantity" Type="Int32" Nullable="false" />
+    <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <NavigationProperty Name="sales_orders" Relationship="Self.FK__order_str__id_or__5070F446" FromRole="order_structure" ToRole="sales_orders" />
+    <NavigationProperty Name="products" Relationship="Self.FK__order_str__id_pr__5165187F" FromRole="order_structure" ToRole="products" />
+  </EntityType>
+  <EntityType Name="products">
+    <Key>
+      <PropertyRef Name="id_products" />
+    </Key>
+    <Property Name="id_products" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="quantity" Type="Int32" />
+    <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="supplier_id" Type="Int32" />
+    <NavigationProperty Name="order_structure" Relationship="Self.FK__order_str__id_pr__5165187F" FromRole="products" ToRole="order_structure" />
+    <NavigationProperty Name="suppliers" Relationship="Self.FK__products__suppli__45F365D3" FromRole="products" ToRole="suppliers" />
+    <NavigationProperty Name="repair_orders" Relationship="Self.FK__repair_or__id_pr__5629CD9C" FromRole="products" ToRole="repair_orders" />
+  </EntityType>
+  <EntityType Name="repair_orders">
+    <Key>
+      <PropertyRef Name="id_repair" />
+    </Key>
+    <Property Name="id_repair" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="receipt_date" Type="DateTime" Precision="0" />
+    <Property Name="id_clients" Type="Int32" />
+    <Property Name="id_employees" Type="Int32" />
+    <Property Name="id_products" Type="Int32" />
+    <Property Name="defect_description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="id_status" Type="Int32" />
+    <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <NavigationProperty Name="clients" Relationship="Self.FK__repair_or__id_cl__5441852A" FromRole="repair_orders" ToRole="clients" />
+    <NavigationProperty Name="employees" Relationship="Self.FK__repair_or__id_em__5535A963" FromRole="repair_orders" ToRole="employees" />
+    <NavigationProperty Name="products" Relationship="Self.FK__repair_or__id_pr__5629CD9C" FromRole="repair_orders" ToRole="products" />
+    <NavigationProperty Name="status" Relationship="Self.FK__repair_or__id_st__571DF1D5" FromRole="repair_orders" ToRole="status" />
+  </EntityType>
+  <EntityType Name="sales_orders">
+    <Key>
+      <PropertyRef Name="id_orders" />
+    </Key>
+    <Property Name="id_orders" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="order_date" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="id_clients" Type="Int32" />
+    <Property Name="id_employees" Type="Int32" />
+    <Property Name="id_status" Type="Int32" />
+    <Property Name="delivery" Type="Boolean" Nullable="false" />
+    <Property Name="delivery_address" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="clients" Relationship="Self.FK__sales_ord__id_cl__4AB81AF0" FromRole="sales_orders" ToRole="clients" />
+    <NavigationProperty Name="employees" Relationship="Self.FK__sales_ord__id_em__4BAC3F29" FromRole="sales_orders" ToRole="employees" />
+    <NavigationProperty Name="order_structure" Relationship="Self.FK__order_str__id_or__5070F446" FromRole="sales_orders" ToRole="order_structure" />
+    <NavigationProperty Name="status" Relationship="Self.FK__sales_ord__id_st__4CA06362" FromRole="sales_orders" ToRole="status" />
+  </EntityType>
+  <EntityType Name="status">
+    <Key>
+      <PropertyRef Name="status_id" />
+    </Key>
+    <Property Name="status_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="onsite_diagnostics" Relationship="Self.FK__onsite_di__id_st__5BE2A6F2" FromRole="status" ToRole="onsite_diagnostics" />
+    <NavigationProperty Name="repair_orders" Relationship="Self.FK__repair_or__id_st__571DF1D5" FromRole="status" ToRole="repair_orders" />
+    <NavigationProperty Name="sales_orders" Relationship="Self.FK__sales_ord__id_st__4CA06362" FromRole="status" ToRole="sales_orders" />
+  </EntityType>
+  <EntityType Name="suppliers">
+    <Key>
+      <PropertyRef Name="id_suppliers" />
+    </Key>
+    <Property Name="id_suppliers" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="contact_phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="contact_email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="products" Relationship="Self.FK__products__suppli__45F365D3" FromRole="suppliers" ToRole="products" />
+  </EntityType>
+  <EntityType Name="users">
+    <Key>
+      <PropertyRef Name="id_users" />
+    </Key>
+    <Property Name="id_users" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password_hash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="id_clients" Type="Int32" />
+    <Property Name="id_employees" Type="Int32" />
+    <Property Name="created_date" Type="DateTime" Precision="0" />
+    <Property Name="last_login_date" Type="DateTime" Precision="0" />
+    <Property Name="is_active" Type="Boolean" />
+    <NavigationProperty Name="clients" Relationship="Self.FK__users__id_client__60A75C0F" FromRole="users" ToRole="clients" />
+    <NavigationProperty Name="employees" Relationship="Self.FK__users__id_employ__619B8048" FromRole="users" ToRole="employees" />
+  </EntityType>
+  <Association Name="FK__onsite_di__id_cl__59FA5E80">
+    <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+    <End Role="onsite_diagnostics" Type="Self.onsite_diagnostics" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="clients">
+        <PropertyRef Name="id_clients" />
+      </Principal>
+      <Dependent Role="onsite_diagnostics">
+        <PropertyRef Name="id_clients" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__repair_or__id_cl__5441852A">
+    <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+    <End Role="repair_orders" Type="Self.repair_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="clients">
+        <PropertyRef Name="id_clients" />
+      </Principal>
+      <Dependent Role="repair_orders">
+        <PropertyRef Name="id_clients" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__sales_ord__id_cl__4AB81AF0">
+    <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+    <End Role="sales_orders" Type="Self.sales_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="clients">
+        <PropertyRef Name="id_clients" />
+      </Principal>
+      <Dependent Role="sales_orders">
+        <PropertyRef Name="id_clients" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__users__id_client__60A75C0F">
+    <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+    <End Role="users" Type="Self.users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="clients">
+        <PropertyRef Name="id_clients" />
+      </Principal>
+      <Dependent Role="users">
+        <PropertyRef Name="id_clients" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__onsite_di__id_em__5AEE82B9">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="onsite_diagnostics" Type="Self.onsite_diagnostics" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="id_employees" />
+      </Principal>
+      <Dependent Role="onsite_diagnostics">
+        <PropertyRef Name="id_employees" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__repair_or__id_em__5535A963">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="repair_orders" Type="Self.repair_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="id_employees" />
+      </Principal>
+      <Dependent Role="repair_orders">
+        <PropertyRef Name="id_employees" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__sales_ord__id_em__4BAC3F29">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="sales_orders" Type="Self.sales_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="id_employees" />
+      </Principal>
+      <Dependent Role="sales_orders">
+        <PropertyRef Name="id_employees" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__users__id_employ__619B8048">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="users" Type="Self.users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="id_employees" />
+      </Principal>
+      <Dependent Role="users">
+        <PropertyRef Name="id_employees" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__onsite_di__id_st__5BE2A6F2">
+    <End Role="status" Type="Self.status" Multiplicity="0..1" />
+    <End Role="onsite_diagnostics" Type="Self.onsite_diagnostics" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="status">
+        <PropertyRef Name="status_id" />
+      </Principal>
+      <Dependent Role="onsite_diagnostics">
+        <PropertyRef Name="id_status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_str__id_or__5070F446">
+    <End Role="sales_orders" Type="Self.sales_orders" Multiplicity="0..1" />
+    <End Role="order_structure" Type="Self.order_structure" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="sales_orders">
+        <PropertyRef Name="id_orders" />
+      </Principal>
+      <Dependent Role="order_structure">
+        <PropertyRef Name="id_orders" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_str__id_pr__5165187F">
+    <End Role="products" Type="Self.products" Multiplicity="0..1" />
+    <End Role="order_structure" Type="Self.order_structure" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="products">
+        <PropertyRef Name="id_products" />
+      </Principal>
+      <Dependent Role="order_structure">
+        <PropertyRef Name="id_products" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__products__suppli__45F365D3">
+    <End Role="suppliers" Type="Self.suppliers" Multiplicity="0..1" />
+    <End Role="products" Type="Self.products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="suppliers">
+        <PropertyRef Name="id_suppliers" />
+      </Principal>
+      <Dependent Role="products">
+        <PropertyRef Name="supplier_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__repair_or__id_pr__5629CD9C">
+    <End Role="products" Type="Self.products" Multiplicity="0..1" />
+    <End Role="repair_orders" Type="Self.repair_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="products">
+        <PropertyRef Name="id_products" />
+      </Principal>
+      <Dependent Role="repair_orders">
+        <PropertyRef Name="id_products" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__repair_or__id_st__571DF1D5">
+    <End Role="status" Type="Self.status" Multiplicity="0..1" />
+    <End Role="repair_orders" Type="Self.repair_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="status">
+        <PropertyRef Name="status_id" />
+      </Principal>
+      <Dependent Role="repair_orders">
+        <PropertyRef Name="id_status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__sales_ord__id_st__4CA06362">
+    <End Role="status" Type="Self.status" Multiplicity="0..1" />
+    <End Role="sales_orders" Type="Self.sales_orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="status">
+        <PropertyRef Name="status_id" />
+      </Principal>
+      <Dependent Role="sales_orders">
+        <PropertyRef Name="id_status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="pz5Entities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="clients" EntityType="Self.clients" />
+    <EntitySet Name="employees" EntityType="Self.employees" />
+    <EntitySet Name="onsite_diagnostics" EntityType="Self.onsite_diagnostics" />
+    <EntitySet Name="order_structure" EntityType="Self.order_structure" />
+    <EntitySet Name="products" EntityType="Self.products" />
+    <EntitySet Name="repair_orders" EntityType="Self.repair_orders" />
+    <EntitySet Name="sales_orders" EntityType="Self.sales_orders" />
+    <EntitySet Name="status" EntityType="Self.status" />
+    <EntitySet Name="suppliers" EntityType="Self.suppliers" />
+    <EntitySet Name="users" EntityType="Self.users" />
+    <AssociationSet Name="FK__onsite_di__id_cl__59FA5E80" Association="Self.FK__onsite_di__id_cl__59FA5E80">
+      <End Role="clients" EntitySet="clients" />
+      <End Role="onsite_diagnostics" EntitySet="onsite_diagnostics" />
+    </AssociationSet>
+    <AssociationSet Name="FK__repair_or__id_cl__5441852A" Association="Self.FK__repair_or__id_cl__5441852A">
+      <End Role="clients" EntitySet="clients" />
+      <End Role="repair_orders" EntitySet="repair_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__sales_ord__id_cl__4AB81AF0" Association="Self.FK__sales_ord__id_cl__4AB81AF0">
+      <End Role="clients" EntitySet="clients" />
+      <End Role="sales_orders" EntitySet="sales_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__users__id_client__60A75C0F" Association="Self.FK__users__id_client__60A75C0F">
+      <End Role="clients" EntitySet="clients" />
+      <End Role="users" EntitySet="users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__onsite_di__id_em__5AEE82B9" Association="Self.FK__onsite_di__id_em__5AEE82B9">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="onsite_diagnostics" EntitySet="onsite_diagnostics" />
+    </AssociationSet>
+    <AssociationSet Name="FK__repair_or__id_em__5535A963" Association="Self.FK__repair_or__id_em__5535A963">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="repair_orders" EntitySet="repair_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__sales_ord__id_em__4BAC3F29" Association="Self.FK__sales_ord__id_em__4BAC3F29">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="sales_orders" EntitySet="sales_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__users__id_employ__619B8048" Association="Self.FK__users__id_employ__619B8048">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="users" EntitySet="users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__onsite_di__id_st__5BE2A6F2" Association="Self.FK__onsite_di__id_st__5BE2A6F2">
+      <End Role="status" EntitySet="status" />
+      <End Role="onsite_diagnostics" EntitySet="onsite_diagnostics" />
+    </AssociationSet>
+    <AssociationSet Name="FK__order_str__id_or__5070F446" Association="Self.FK__order_str__id_or__5070F446">
+      <End Role="sales_orders" EntitySet="sales_orders" />
+      <End Role="order_structure" EntitySet="order_structure" />
+    </AssociationSet>
+    <AssociationSet Name="FK__order_str__id_pr__5165187F" Association="Self.FK__order_str__id_pr__5165187F">
+      <End Role="products" EntitySet="products" />
+      <End Role="order_structure" EntitySet="order_structure" />
+    </AssociationSet>
+    <AssociationSet Name="FK__products__suppli__45F365D3" Association="Self.FK__products__suppli__45F365D3">
+      <End Role="suppliers" EntitySet="suppliers" />
+      <End Role="products" EntitySet="products" />
+    </AssociationSet>
+    <AssociationSet Name="FK__repair_or__id_pr__5629CD9C" Association="Self.FK__repair_or__id_pr__5629CD9C">
+      <End Role="products" EntitySet="products" />
+      <End Role="repair_orders" EntitySet="repair_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__repair_or__id_st__571DF1D5" Association="Self.FK__repair_or__id_st__571DF1D5">
+      <End Role="status" EntitySet="status" />
+      <End Role="repair_orders" EntitySet="repair_orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__sales_ord__id_st__4CA06362" Association="Self.FK__sales_ord__id_st__4CA06362">
+      <End Role="status" EntitySet="status" />
+      <End Role="sales_orders" EntitySet="sales_orders" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
